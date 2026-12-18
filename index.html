@@ -303,6 +303,8 @@ footer{padding:22px 0 calc(26px + max(env(safe-area-inset-bottom,0px),var(--bott
 <p style="opacity:.85">Em caso de cancelamento por parte do contratante, o valor da reserva não é devolvido.</p>
 <form id="form-reserva" style="max-width:520px;margin:28px auto 0;text-align:left;display:grid;gap:14px">
 <label>Data do show<input required type="date" id="r-data" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"></label>
+<label>Horário de início<input required type="time" id="r-horario" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"></label>
+<label>Duração do show<select id="r-duracao" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"><option>1 hora</option><option>1h30</option><option>2 horas</option><option selected>3 horas</option><option>Outra (combinar no WhatsApp)</option></select></label>
 <label>Seu nome<input required type="text" id="r-nome" placeholder="Nome completo" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"></label>
 <label>Seu WhatsApp<input required type="tel" id="r-zap" placeholder="(47) 99999-9999" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"></label>
 <label>Formato do show<select id="r-formato" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"><option>Voz e violão</option><option>Duo com cajón</option><option>Banda completa</option></select></label>
@@ -315,11 +317,11 @@ footer{padding:22px 0 calc(26px + max(env(safe-area-inset-bottom,0px),var(--bott
 document.getElementById('form-reserva').addEventListener('submit',async function(e){
  e.preventDefault();
  var btn=document.getElementById('r-btn'),msg=document.getElementById('r-msg');
- var data=document.getElementById('r-data').value,nome=document.getElementById('r-nome').value.trim(),zap=document.getElementById('r-zap').value.trim(),formato=document.getElementById('r-formato').value,cidade=document.getElementById('r-cidade').value;
- if(cidade.indexOf('Outra')===0){msg.innerHTML='Para outras cidades, consulte o deslocamento antes: <a href="https://wa.me/5547991819977?text='+encodeURIComponent('Oi! Quero reservar '+data+' ('+formato+') em outra cidade. Qual o acréscimo de deslocamento?')+'" target="_blank" rel="noopener">chamar no WhatsApp</a>';return;}
+ var data=document.getElementById('r-data').value,nome=document.getElementById('r-nome').value.trim(),zap=document.getElementById('r-zap').value.trim(),formato=document.getElementById('r-formato').value,cidade=document.getElementById('r-cidade').value,horario=document.getElementById('r-horario').value,duracao=document.getElementById('r-duracao').value;
+ if(cidade.indexOf('Outra')===0){msg.innerHTML='Para outras cidades, consulte o deslocamento antes: <a href="https://wa.me/5547991819977?text='+encodeURIComponent('Oi! Quero reservar '+data+' às '+horario+' ('+formato+', '+duracao+') em outra cidade. Qual o acréscimo de deslocamento?')+'" target="_blank" rel="noopener">chamar no WhatsApp</a>';return;}
  btn.disabled=true;btn.textContent='Gerando pagamento...';
  try{
-  var r=await fetch('https://api.checkout.infinitepay.io/links',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({handle:'f3rnandinho',redirect_url:'https://f3rnandinho.com.br/#reserva',order_nsu:'reserva-'+data+'-'+Date.now(),customer:{name:nome,phone_number:zap},items:[{quantity:1,price:5000,description:'Reserva '+data+' - '+formato+' - '+cidade}]})});
+  var r=await fetch('https://api.checkout.infinitepay.io/links',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({handle:'f3rnandinho',redirect_url:'https://f3rnandinho.com.br/#reserva',order_nsu:'reserva-'+data+'-'+Date.now(),customer:{name:nome,phone_number:zap},items:[{quantity:1,price:5000,description:'Reserva '+data+' '+horario+' ('+duracao+') - '+formato+' - '+cidade}]})});
   var j=await r.json();
   if(j.url){window.location.href=j.url;}else{throw new Error('sem url');}
  }catch(err){btn.disabled=false;btn.textContent='Pagar reserva de R$ 50';msg.textContent='Não consegui gerar o pagamento agora. Chama no WhatsApp que a gente resolve.';}
