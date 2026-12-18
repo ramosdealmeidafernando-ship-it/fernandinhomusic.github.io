@@ -304,8 +304,8 @@ footer{padding:22px 0 calc(26px + max(env(safe-area-inset-bottom,0px),var(--bott
 <form id="form-reserva" style="max-width:520px;margin:28px auto 0;text-align:left;display:grid;gap:14px">
 <label>Data do show<input required type="date" id="r-data" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"></label>
 <label>Horário de início<input required type="time" id="r-horario" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"></label>
-<label>Duração do show<select id="r-duracao" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"><option>1 hora</option><option>1h30</option><option>2 horas</option><option selected>3 horas</option><option>4 horas</option><option>5 horas</option><option>Outra (combinar no WhatsApp)</option></select></label>
-<p style="opacity:.85;margin:0">Duração padrão de 3 horas. Cada hora extra soma 33% do valor do cachê.</p>
+<label>Duração do show<select id="r-duracao" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"><option selected>3 horas</option><option>4 horas</option><option>5 horas</option><option>Outra (combinar no WhatsApp)</option></select></label>
+<p style="opacity:.85;margin:0">Duração padrão de 3 horas, que é o cachê mínimo. Cada hora extra soma 33% do valor do cachê.</p>
 <label>Seu nome<input required type="text" id="r-nome" placeholder="Nome completo" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"></label>
 <label>Seu WhatsApp<input required type="tel" id="r-zap" placeholder="(47) 99999-9999" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"></label>
 <label>Formato do show<select id="r-formato" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"><option value="Voz e violão" data-preco="600">Voz e violão — R$ 600 (3h)</option><option value="Voz, violão e bateria" data-preco="1100">Voz, violão e bateria — R$ 1.100 (3h)</option><option value="Banda completa" data-preco="2500">Banda completa — R$ 2.500 (3h)</option></select></label>
@@ -322,7 +322,7 @@ footer{padding:22px 0 calc(26px + max(env(safe-area-inset-bottom,0px),var(--bott
  function fmt(n){return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
  function calc(){
   var base=parseFloat(f.options[f.selectedIndex].dataset.preco||0),h=horas(d.value),total;
-  if(h<=3){total=base*h/3;}else{total=base*(1+0.33*(h-3));}
+  total=base*(1+0.33*Math.max(0,h-3));
   t.textContent='Cachê estimado: '+fmt(total)+' · reserva agora: R$ 50';
  }
  f.addEventListener('change',calc);d.addEventListener('change',calc);calc();
