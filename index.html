@@ -344,6 +344,31 @@ document.getElementById('form-reserva').addEventListener('submit',async function
 });
 </script>
 </section>
+<section id="apoiadores" style="max-width:900px;margin:0 auto;padding:64px 20px;text-align:center">
+<h2>Curtiu o som? Paga um café pro músico ☕</h2>
+<p style="opacity:.85">Sua gorjeta ajuda a manter a música rolando. Quem apoia entra pra lista de apoiadores aqui do site.</p>
+<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:24px 0">
+<button class="gorjeta" data-valor="500" style="padding:14px 26px;border:0;border-radius:999px;font-weight:700;cursor:pointer">R$ 5</button>
+<button class="gorjeta" data-valor="1000" style="padding:14px 26px;border:0;border-radius:999px;font-weight:700;cursor:pointer">R$ 10</button>
+<button class="gorjeta" data-valor="2000" style="padding:14px 26px;border:0;border-radius:999px;font-weight:700;cursor:pointer">R$ 20</button>
+</div>
+<div style="overflow:hidden;white-space:nowrap;border-top:1px solid #8884;border-bottom:1px solid #8884;padding:14px 0">
+<div id="lista-apoiadores" style="display:inline-block;animation:rola-apoiadores 30s linear infinite">
+<span>🎸 Apoiadores: seja o primeiro a apoiar!&nbsp;&nbsp;&nbsp;</span><span>🎸 Apoiadores: seja o primeiro a apoiar!&nbsp;&nbsp;&nbsp;</span>
+</div>
+</div>
+<style>@keyframes rola-apoiadores{from{transform:translateX(0)}to{transform:translateX(-50%)}}</style>
+</section>
+<script>
+document.querySelectorAll('.gorjeta').forEach(function(b){b.addEventListener('click',async function(){
+ var nome=prompt('Seu nome pra lista de apoiadores:'); if(!nome) return;
+ b.disabled=true;
+ try{
+  var r=await fetch('https://api.checkout.infinitepay.io/links',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({handle:'f3rnandinho',redirect_url:'https://f3rnandinho.com.br/#apoiadores',order_nsu:'gorjeta-'+Date.now(),customer:{name:nome},items:[{quantity:1,price:parseInt(b.dataset.valor),description:'Gorjeta de '+nome+' - Fernandinho'}]})});
+  var j=await r.json(); if(j.url){window.location.href=j.url;}else{throw new Error();}
+ }catch(e){b.disabled=false;alert('Não consegui gerar o pagamento agora. Tenta de novo em instantes.');}
+});});
+</script>
 <section id="comentarios" style="max-width:900px;margin:0 auto;padding:64px 20px">
 <h2 style="text-align:center">Quem já viu, conta</h2>
 <p style="text-align:center;opacity:.85">Já me contratou ou viu um show? Deixa seu depoimento ou comentário. É só entrar com Google, Facebook ou Apple.</p>
