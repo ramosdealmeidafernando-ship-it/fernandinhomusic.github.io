@@ -297,7 +297,36 @@ footer{padding:22px 0 calc(26px + max(env(safe-area-inset-bottom,0px),var(--bott
     </div>
   </section>
 
-  <section id="comentarios" style="max-width:900px;margin:0 auto;padding:64px 20px">
+  <section id="reserva" style="max-width:900px;margin:0 auto;padding:64px 20px;text-align:center">
+<h2>Reserve sua data</h2>
+<p style="opacity:.85">Atendo Balneário Camboriú, Itajaí e Camboriú como sedes: garanta sua data pagando a reserva mínima de <strong>R$ 50</strong> por Pix ou cartão. Para shows em outras cidades, consulte o acréscimo de deslocamento pelo WhatsApp antes de reservar.</p>
+<p style="opacity:.85">Em caso de cancelamento por parte do contratante, o valor da reserva não é devolvido.</p>
+<form id="form-reserva" style="max-width:520px;margin:28px auto 0;text-align:left;display:grid;gap:14px">
+<label>Data do show<input required type="date" id="r-data" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"></label>
+<label>Seu nome<input required type="text" id="r-nome" placeholder="Nome completo" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"></label>
+<label>Seu WhatsApp<input required type="tel" id="r-zap" placeholder="(47) 99999-9999" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"></label>
+<label>Formato do show<select id="r-formato" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"><option>Voz e violão</option><option>Duo com cajón</option><option>Banda completa</option></select></label>
+<label>Cidade do show<select id="r-cidade" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"><option>Balneário Camboriú</option><option>Itajaí</option><option>Camboriú</option><option>Outra cidade (consultar deslocamento)</option></select></label>
+<label style="display:flex;gap:10px;align-items:flex-start"><input required type="checkbox" id="r-aceite" style="margin-top:4px"> Entendo que a reserva mínima é de R$ 50 e que, em caso de cancelamento por minha parte, esse valor não é devolvido.</label>
+<button type="submit" id="r-btn" style="padding:16px;border:0;border-radius:999px;font-size:1.05rem;font-weight:700;cursor:pointer">Pagar reserva de R$ 50</button>
+<p id="r-msg" style="text-align:center"></p>
+</form>
+<script>
+document.getElementById('form-reserva').addEventListener('submit',async function(e){
+ e.preventDefault();
+ var btn=document.getElementById('r-btn'),msg=document.getElementById('r-msg');
+ var data=document.getElementById('r-data').value,nome=document.getElementById('r-nome').value.trim(),zap=document.getElementById('r-zap').value.trim(),formato=document.getElementById('r-formato').value,cidade=document.getElementById('r-cidade').value;
+ if(cidade.indexOf('Outra')===0){msg.innerHTML='Para outras cidades, consulte o deslocamento antes: <a href="https://wa.me/5547991819977?text='+encodeURIComponent('Oi! Quero reservar '+data+' ('+formato+') em outra cidade. Qual o acréscimo de deslocamento?')+'" target="_blank" rel="noopener">chamar no WhatsApp</a>';return;}
+ btn.disabled=true;btn.textContent='Gerando pagamento...';
+ try{
+  var r=await fetch('https://api.checkout.infinitepay.io/links',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({handle:'f3rnandinho',redirect_url:'https://f3rnandinho.com.br/#reserva',order_nsu:'reserva-'+data+'-'+Date.now(),customer:{name:nome,phone_number:zap},items:[{quantity:1,price:5000,description:'Reserva '+data+' - '+formato+' - '+cidade}]})});
+  var j=await r.json();
+  if(j.url){window.location.href=j.url;}else{throw new Error('sem url');}
+ }catch(err){btn.disabled=false;btn.textContent='Pagar reserva de R$ 50';msg.textContent='Não consegui gerar o pagamento agora. Chama no WhatsApp que a gente resolve.';}
+});
+</script>
+</section>
+<section id="comentarios" style="max-width:900px;margin:0 auto;padding:64px 20px">
 <h2 style="text-align:center">Quem já viu, conta</h2>
 <p style="text-align:center;opacity:.85">Já me contratou ou viu um show? Deixa seu depoimento ou comentário. É só entrar com Google, Facebook ou Apple.</p>
 <div id="disqus_thread"></div>
