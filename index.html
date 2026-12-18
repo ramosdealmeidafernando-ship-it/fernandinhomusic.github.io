@@ -308,12 +308,27 @@ footer{padding:22px 0 calc(26px + max(env(safe-area-inset-bottom,0px),var(--bott
 <p style="opacity:.85;margin:0">Duração padrão de 3 horas. Cada hora extra soma 33% do valor do cachê.</p>
 <label>Seu nome<input required type="text" id="r-nome" placeholder="Nome completo" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"></label>
 <label>Seu WhatsApp<input required type="tel" id="r-zap" placeholder="(47) 99999-9999" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"></label>
-<label>Formato do show<select id="r-formato" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"><option>Voz e violão</option><option>Duo com cajón</option><option>Banda completa</option></select></label>
+<label>Formato do show<select id="r-formato" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"><option value="Voz e violão" data-preco="600">Voz e violão — R$ 600 (3h)</option><option value="Voz, violão e bateria" data-preco="1100">Voz, violão e bateria — R$ 1.100 (3h)</option><option value="Banda completa" data-preco="2500">Banda completa — R$ 2.500 (3h)</option></select></label>
 <label>Cidade do show<select id="r-cidade" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8884"><option>Balneário Camboriú</option><option>Itajaí</option><option>Camboriú</option><option>Outra cidade (consultar deslocamento)</option></select></label>
 <label style="display:flex;gap:10px;align-items:flex-start"><input required type="checkbox" id="r-aceite" style="margin-top:4px"> Entendo que a reserva mínima é de R$ 50 e que, em caso de cancelamento por minha parte, esse valor não é devolvido.</label>
+<p id="r-total" style="text-align:center;font-weight:700;margin:0"></p>
 <button type="submit" id="r-btn" style="padding:16px;border:0;border-radius:999px;font-size:1.05rem;font-weight:700;cursor:pointer">Pagar reserva de R$ 50</button>
 <p id="r-msg" style="text-align:center"></p>
 </form>
+<script>
+(function(){
+ var f=document.getElementById('r-formato'),d=document.getElementById('r-duracao'),t=document.getElementById('r-total');
+ function horas(v){return {'1 hora':1,'1h30':1.5,'2 horas':2,'3 horas':3,'4 horas':4,'5 horas':5}[v]||3;}
+ function fmt(n){return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+ function calc(){
+  var base=parseFloat(f.options[f.selectedIndex].dataset.preco||0),h=horas(d.value),total;
+  if(h<=3){total=base*h/3;}else{total=base*(1+0.33*(h-3));}
+  t.textContent='Cachê estimado: '+fmt(total)+' · reserva agora: R$ 50';
+ }
+ f.addEventListener('change',calc);d.addEventListener('change',calc);calc();
+})();
+</script>
+
 <script>
 document.getElementById('form-reserva').addEventListener('submit',async function(e){
  e.preventDefault();
