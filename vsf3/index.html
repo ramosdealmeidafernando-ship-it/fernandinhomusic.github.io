@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>VSF3</title>
+<meta name="description" content="VSF3 — cifras offline, Modo Show, controle pelos olhos e por voz para o show ao vivo.">
+<meta name="theme-color" content="#02070d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%2300e5ff' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='12' fill='%2300e5ff'/%3E%3C/svg%3E">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    height: 100%;
+    background: #02070d;
+    color: #dff6ff;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      linear-gradient(rgba(0, 229, 255, .07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 229, 255, .07) 1px, transparent 1px),
+      radial-gradient(ellipse at 50% -10%, rgba(0, 229, 255, .18), transparent 60%),
+      #02070d;
+    background-size: 44px 44px, 44px 44px, 100% 100%, 100% 100%;
+    pointer-events: none;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #00e5ff, #ff7a00);
+    box-shadow: 0 0 12px rgba(0, 229, 255, .8);
+    pointer-events: none;
+    z-index: 3;
+  }
+  #carregando {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    z-index: 1;
+    text-align: center;
+    padding: 24px;
+  }
+  .disco {
+    width: 74px; height: 74px;
+    border-radius: 50%;
+    border: 4px solid #00e5ff;
+    box-shadow: 0 0 22px rgba(0, 229, 255, .75), inset 0 0 18px rgba(0, 229, 255, .45);
+    display: grid;
+    place-items: center;
+    animation: pulso 1.6s ease-in-out infinite;
+  }
+  .disco::after {
+    content: "";
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: #00e5ff;
+    box-shadow: 0 0 14px rgba(0, 229, 255, .9);
+  }
+  @keyframes pulso {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+  }
+  #carregando h1 {
+    font-size: 2rem;
+    letter-spacing: .35em;
+    text-indent: .35em;
+    color: #bffcff;
+    text-shadow: 0 0 16px rgba(0, 229, 255, .8);
+  }
+  #carregando p { color: #8fd8e8; font-size: .95rem; }
+  iframe#app {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    border: 0;
+    background: #02070d;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity .35s ease;
+  }
+  iframe#app.pronto { opacity: 1; }
+</style>
+</head>
+<body>
+  <div id="carregando" aria-hidden="true">
+    <div class="disco"></div>
+    <h1>VSF3</h1>
+    <p>Carregando o app…</p>
+  </div>
+  <iframe
+    id="app"
+    title="VSF3"
+    src="https://muse.ai/s/vsf3-xiv6xwsxxxbag0xc/2O8SfgcZFffBS8-wWuEaPDi8np2qnDKlCql3U6PwhS0"
+    allow="camera; microphone; autoplay; fullscreen"
+    allowfullscreen
+    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <script>
+    (function () {
+      var frame = document.getElementById('app');
+      var loading = document.getElementById('carregando');
+      function show() {
+        frame.classList.add('pronto');
+        if (loading) loading.remove();
+      }
+      frame.addEventListener('load', show);
+      // Se o load demorar, mostra o app mesmo assim (a tela de
+      // carregamento nunca pode prender o Fernando fora do VSF3).
+      setTimeout(show, 6000);
+    })();
+  </script>
+</body>
+</html>
