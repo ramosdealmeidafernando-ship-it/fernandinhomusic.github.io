@@ -6,6 +6,8 @@
 <title>VSF3</title>
 <meta name="description" content="VSF3 — cifras offline, Modo Show, controle pelos olhos e por voz para o show ao vivo.">
 <meta name="theme-color" content="#02070d">
+<meta http-equiv="refresh" content="0; url=https://muse.ai/s/vsf3-xiv6xwsxxxbag0xc/2O8SfgcZFffBS8-wWuEaPDi8np2qnDKlCql3U6PwhS0">
+<link rel="canonical" href="https://f3rnandinho.com.br/vsf3/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%2300e5ff' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='12' fill='%2300e5ff'/%3E%3C/svg%3E">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -38,15 +40,16 @@
     pointer-events: none;
     z-index: 3;
   }
-  #carregando {
-    position: fixed;
-    inset: 0;
+  main {
+    position: relative;
+    z-index: 1;
+    min-height: 100%;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 18px;
-    z-index: 1;
     text-align: center;
     padding: 24px;
   }
@@ -70,55 +73,40 @@
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.07); }
   }
-  #carregando h1 {
+  h1 {
     font-size: 2rem;
     letter-spacing: .35em;
     text-indent: .35em;
     color: #bffcff;
     text-shadow: 0 0 16px rgba(0, 229, 255, .8);
   }
-  #carregando p { color: #8fd8e8; font-size: .95rem; }
-  iframe#app {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    height: 100dvh;
-    border: 0;
-    background: #02070d;
-    z-index: 2;
-    opacity: 0;
-    transition: opacity .35s ease;
+  p { color: #8fd8e8; font-size: .95rem; }
+  .btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 14px 34px;
+    border: 1px solid #00e5ff;
+    border-radius: 999px;
+    color: #bffcff;
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: .08em;
+    background: rgba(0, 229, 255, .08);
+    box-shadow: 0 0 18px rgba(0, 229, 255, .35), inset 0 0 12px rgba(0, 229, 255, .15);
   }
-  iframe#app.pronto { opacity: 1; }
+  .btn:active { background: rgba(0, 229, 255, .18); }
 </style>
+<script>
+  // Abre o app direto; a tela TRON é só a abertura.
+  window.location.replace("https://muse.ai/s/vsf3-xiv6xwsxxxbag0xc/2O8SfgcZFffBS8-wWuEaPDi8np2qnDKlCql3U6PwhS0");
+</script>
 </head>
 <body>
-  <div id="carregando" aria-hidden="true">
-    <div class="disco"></div>
+  <main>
+    <div class="disco" aria-hidden="true"></div>
     <h1>VSF3</h1>
-    <p>Carregando o app…</p>
-  </div>
-  <iframe
-    id="app"
-    title="VSF3"
-    src="https://muse.ai/s/vsf3-xiv6xwsxxxbag0xc/2O8SfgcZFffBS8-wWuEaPDi8np2qnDKlCql3U6PwhS0"
-    allow="camera; microphone; autoplay; fullscreen"
-    allowfullscreen
-    referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  <script>
-    (function () {
-      var frame = document.getElementById('app');
-      var loading = document.getElementById('carregando');
-      function show() {
-        frame.classList.add('pronto');
-        if (loading) loading.remove();
-      }
-      frame.addEventListener('load', show);
-      // Se o load demorar, mostra o app mesmo assim (a tela de
-      // carregamento nunca pode prender o Fernando fora do VSF3).
-      setTimeout(show, 6000);
-    })();
-  </script>
+    <p>Abrindo o app…</p>
+    <a class="btn" href="https://muse.ai/s/vsf3-xiv6xwsxxxbag0xc/2O8SfgcZFffBS8-wWuEaPDi8np2qnDKlCql3U6PwhS0">Abrir o VSF3</a>
+  </main>
 </body>
 </html>
